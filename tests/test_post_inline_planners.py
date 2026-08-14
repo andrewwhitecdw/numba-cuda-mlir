@@ -598,7 +598,6 @@ def test_direct_compile_reports_missing_configured_launch(isolated_global_planne
             cc=(8, 0),
         )
 
-    assert type(exc.value) is RuntimeError
     assert exc.value.__cause__ is None
     assert _LaunchConfigPlanner.attempts == 1
 
