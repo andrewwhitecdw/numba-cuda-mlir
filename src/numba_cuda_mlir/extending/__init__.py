@@ -432,3 +432,5 @@ def make_attribute_wrapper(typeclass, struct_attr, python_attr):
             position=mlir_ir.DenseI64ArrayAttr.get([field_idx]),
         )
         builder.store_var(target, extracted)
+
+    refresh_registries(typing=True, target=True, include_uninitialized_cuda=False)
