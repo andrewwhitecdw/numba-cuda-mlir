@@ -74,6 +74,13 @@ def _require_lowering_registry(decorator_name, registry):
     return registry
 
 
+def _require_attr_string(decorator_name, attr):
+    if not isinstance(attr, str):
+        raise TypeError(
+            f"numba_cuda_mlir.extending.{decorator_name} requires attr to be a string, got {type(attr).__name__}"
+        )
+
+
 def refresh_registries(*, typing=True, target=True, include_uninitialized_cuda=True):
     """Sync compiler contexts after adding entries to extension registries."""
     from numba_cuda_mlir.descriptor import mlir_target
@@ -269,6 +276,7 @@ def overload_attribute(typ, attr, typing_registry=None, lowering_registry=None, 
         The name of the attribute being defined.
     """
 
+    _require_attr_string("overload_attribute", attr)
     selected_typing_registry = _require_typing_registry("overload_attribute", typing_registry)
     selected_lowering_registry = _require_lowering_registry("overload_attribute", lowering_registry)
 
@@ -304,6 +312,7 @@ def overload_method(typ, attr, typing_registry=None, **kwargs):
         The name of the method being defined.
     """
 
+    _require_attr_string("overload_method", attr)
     selected_typing_registry = _require_typing_registry("overload_method", typing_registry)
 
     def decorate(overload_func):
