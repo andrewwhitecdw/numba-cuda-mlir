@@ -386,7 +386,6 @@ def make_attribute_wrapper(typeclass, struct_attr, python_attr):
     """
     from numba_cuda_mlir.numba_cuda.typing.templates import AttributeTemplate
     from numba_cuda_mlir.models import StructModel
-    from numba_cuda_mlir.numba_cuda.core.imputils import impl_ret_borrowed
 
     from numba_cuda_mlir.typing.builtin import registry as cuda_registry
     from numba_cuda_mlir.lowering.builtins import registry as cuda_impl_registry
