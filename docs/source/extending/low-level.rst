@@ -486,9 +486,7 @@ the default ``mlir_convert`` path. Register a custom implicit conversion with
 
    @lower_cast(MyBoxedIntType, types.Integer)
    def _cast_boxed_to_int(context, builder, fromty, toty, val):
-       result_ty = builder.get_mlir_type(toty)
        return llvm.extractvalue(
-           res=result_ty,
            container=val,
            position=mlir_ir.DenseI64ArrayAttr.get([0]),
        )
@@ -583,9 +581,8 @@ including its integration test — is in ``tests/test_extending_lower_cast.py``.
    # 4. Implicit conversion MyBoxedInt -> int64.
    @lower_cast(MyBoxedIntType, types.Integer)
    def _cast_boxed_to_int(context, builder, fromty, toty, val):
-       result_ty = builder.get_mlir_type(toty)
        return llvm.extractvalue(
-           res=result_ty, container=val,
+           container=val,
            position=mlir_ir.DenseI64ArrayAttr.get([0]),
        )
 
