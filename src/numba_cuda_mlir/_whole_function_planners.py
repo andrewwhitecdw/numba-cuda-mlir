@@ -36,7 +36,12 @@ class WholeFunctionPlanner:
     def is_device_function(self) -> bool:
         """Whether the current compilation is for a device function."""
 
-        targetoptions = self.state.metadata.get("targetoptions", {})
+        metadata = self.state.metadata
+        if not isinstance(metadata, dict):
+            raise TypeError("state.metadata must be a dict")
+        targetoptions = metadata.get("targetoptions", {})
+        if not isinstance(targetoptions, dict):
+            raise TypeError("state.metadata['targetoptions'] must be a dict")
         return bool(targetoptions.get("device", False))
 
     def run(self) -> bool:
